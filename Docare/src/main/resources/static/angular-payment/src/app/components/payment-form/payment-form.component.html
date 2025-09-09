@@ -1,0 +1,102 @@
+<div class="payment-container">
+  <div class="payment-header">
+    <h2>Paiement de consultation</h2>
+    <div class="consultation-info">
+      <p><strong>Type:</strong> {{ consultationData.type }}</p>
+      <p><strong>Date:</strong> {{ consultationData.date }}</p>
+      <p><strong>Médecin:</strong> {{ consultationData.doctor }}</p>
+      <p><strong>Montant:</strong> {{ consultationData.amount }} MAD</p>
+    </div>
+  </div>
+
+  <form [formGroup]="paymentForm" (ngSubmit)="onSubmit()" class="payment-form">
+    <div class="form-group">
+      <label for="patientName">Nom complet</label>
+      <input 
+        type="text" 
+        id="patientName" 
+        formControlName="patientName" 
+        class="form-control"
+        placeholder="Nom et prénom du patient">
+      <div class="error-message" *ngIf="paymentForm.get('patientName')?.invalid && paymentForm.get('patientName')?.touched">
+        Le nom est requis
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="patientEmail">Email</label>
+      <input 
+        type="email" 
+        id="patientEmail" 
+        formControlName="patientEmail" 
+        class="form-control"
+        placeholder="email@exemple.com">
+      <div class="error-message" *ngIf="paymentForm.get('patientEmail')?.invalid && paymentForm.get('patientEmail')?.touched">
+        Email invalide
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="cardNumber">Numéro de carte</label>
+      <input 
+        type="text" 
+        id="cardNumber" 
+        formControlName="cardNumber" 
+        class="form-control"
+        placeholder="1234 5678 9012 3456"
+        maxlength="16">
+      <div class="error-message" *ngIf="paymentForm.get('cardNumber')?.invalid && paymentForm.get('cardNumber')?.touched">
+        Numéro de carte invalide (16 chiffres requis)
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="expiryDate">Date d'expiration</label>
+        <input 
+          type="text" 
+          id="expiryDate" 
+          formControlName="expiryDate" 
+          class="form-control"
+          placeholder="MM/YY"
+          maxlength="5">
+        <div class="error-message" *ngIf="paymentForm.get('expiryDate')?.invalid && paymentForm.get('expiryDate')?.touched">
+          Format invalide (MM/YY)
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="cvc">CVC</label>
+        <input 
+          type="text" 
+          id="cvc" 
+          formControlName="cvc" 
+          class="form-control"
+          placeholder="123"
+          maxlength="4">
+        <div class="error-message" *ngIf="paymentForm.get('cvc')?.invalid && paymentForm.get('cvc')?.touched">
+          CVC invalide
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button 
+        type="submit" 
+        [disabled]="paymentForm.invalid || loading" 
+        class="btn btn-primary">
+        <span *ngIf="loading">Traitement...</span>
+        <span *ngIf="!loading">Payer {{ consultationData.amount }} MAD</span>
+      </button>
+    </div>
+
+    <div class="messages">
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+      <div class="success-message" *ngIf="successMessage">
+        {{ successMessage }}
+      </div>
+    </div>
+  </form>
+</div>
